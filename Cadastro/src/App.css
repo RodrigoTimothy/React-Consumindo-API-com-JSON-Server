@@ -1,0 +1,364 @@
+/* ==================== VARIÁVEIS E RESET ==================== */
+:root {
+  --cor-primaria: #4f46e5;
+  --cor-primaria-escura: #4338ca;
+  --cor-sucesso: #10b981;
+  --cor-perigo: #ef4444;
+  --cor-perigo-claro: #fee2e2;
+  --cor-fundo: #f8fafc;
+  --cor-fundo-card: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-secundario: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-borda-escura: #cbd5e1;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra-forte: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==================== CONTAINER PRINCIPAL ==================== */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--cor-fundo);
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-escura) 100%);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: var(--sombra-forte);
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+/* ==================== CONTEÚDO PRINCIPAL ==================== */
+.conteudo {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 1024px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+    padding: 30px 15px;
+  }
+}
+
+/* ==================== SEÇÕES ==================== */
+.secao-formulario,
+.secao-listagem {
+  background-color: var(--cor-fundo-card);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--cor-borda);
+}
+
+.secao-formulario h2,
+.secao-listagem h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--cor-texto);
+  font-weight: 600;
+  border-bottom: 2px solid var(--cor-primaria);
+  padding-bottom: 10px;
+}
+
+/* ==================== FORMULÁRIO ==================== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grupo-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .grupo-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}
+
+.campo input {
+  padding: 12px 15px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.campo input:disabled {
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+  color: var(--cor-texto-secundario);
+}
+
+.campo input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+/* ==================== BOTÕES ==================== */
+.botao-adicionar,
+.botao-deletar {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.botao-adicionar {
+  background-color: var(--cor-sucesso);
+  color: white;
+  align-self: flex-start;
+  width: 100%;
+}
+
+.botao-adicionar:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-forte);
+}
+
+.botao-adicionar:active {
+  transform: translateY(0);
+}
+
+.botao-adicionar:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.botao-deletar {
+  background-color: var(--cor-perigo);
+  color: white;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+.botao-deletar:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: var(--sombra);
+}
+
+.botao-deletar:active {
+  transform: translateY(0);
+}
+
+.botao-deletar:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== TABELA ==================== */
+.tabela-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.tabela thead {
+  background-color: #f0f4f8;
+  border-bottom: 2px solid var(--cor-borda-escura);
+}
+
+.tabela thead th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}
+
+.tabela tbody tr {
+  border-bottom: 1px solid var(--cor-borda);
+  transition: background-color 0.2s ease;
+}
+
+.tabela tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.tabela tbody tr:last-child {
+  border-bottom: none;
+}
+
+.tabela tbody td {
+  padding: 15px;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}
+
+/* ==================== MENSAGENS ==================== */
+.mensagem-carregamento {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--cor-texto-secundario);
+  font-size: 1.1rem;
+}
+
+.mensagem-vazia {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f0f4f8;
+  border-radius: 8px;
+  color: var(--cor-texto-secundario);
+  font-size: 1.1rem;
+  border: 2px dashed var(--cor-borda-escura);
+}
+
+/* ==================== RODAPÉ ==================== */
+.rodape {
+  background-color: #1e293b;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 2px solid var(--cor-borda);
+}
+
+.rodape p {
+  margin: 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.rodape strong {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.rodape code {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: #a5b4fc;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .secao-formulario,
+  .secao-listagem {
+    padding: 20px;
+  }
+
+  .secao-formulario h2,
+  .secao-listagem h2 {
+    font-size: 1.3rem;
+  }
+
+  .tabela {
+    font-size: 0.85rem;
+  }
+
+  .tabela thead th,
+  .tabela tbody td {
+    padding: 10px;
+  }
+
+  .botao-deletar {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}
+
+/* ==================== ANIMAÇÕES ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.secao-formulario,
+.secao-listagem {
+  animation: fadeIn 0.3s ease-out;
+}
